@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Grammar Quest: Nouns, Adjectives & Articles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(145deg, #1a3c2c 0%, #0f2b1f 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', 'Poppins', 'Roboto', system-ui, -apple-system, 'Inter', sans-serif;
+      padding: 20px;
+    }
+
+    .game-container {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 248, 225, 0.95);
+      border-radius: 64px 48px 64px 48px;
+      box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4), inset 0 1px 2px rgba(255,255,240,0.8);
+      overflow: hidden;
+    }
+
+    .game-header {
+      background: #ffcd7e;
+      padding: 1.2rem 2rem;
+      text-align: center;
+      border-bottom: 4px solid #d49b3a;
+    }
+
+    .game-header h1 {
+      font-size: 2rem;
+      letter-spacing: -0.5px;
+      color: #2d3e2b;
+      text-shadow: 2px 2px 0 #f9e0a0;
+      font-weight: 800;
+    }
+
+    .game-header p {
+      color: #3b2a1f;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .stats-bar {
+      display: flex;
+      justify-content: space-between;
+      background: #ecd9b4;
+      padding: 12px 24px;
+      font-weight: bold;
+      border-bottom: 1px solid #c6a86b;
+    }
+
+    .score-box, .q-counter {
+      background: #2c4b32;
+      padding: 6px 16px;
+      border-radius: 60px;
+      color: #f9eec1;
+      font-size: 1.1rem;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.2), 0 2px 3px rgba(255,245,200,0.6);
+    }
+
+    .sound-btn {
+      background: #5e3a1c;
+      border: none;
+      color: #ffeaac;
+      padding: 6px 18px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.1s linear;
+      font-size: 0.85rem;
+    }
+
+    .sound-btn:active {
+      transform: scale(0.96);
+      background: #3f2a12;
+    }
+
+    .question-panel {
+      padding: 30px 28px 20px;
+    }
+
+    .question-type-badge {
+      display: inline-block;
+      background: #cc9c5e;
+      padding: 5px 15px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      color: #2d2b1f;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    .question-text {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #2a3e2a;
+      line-height: 1.3;
+      margin-bottom: 28px;
+      background: #fff6e6;
+      padding: 20px 20px;
+      border-radius: 48px;
+      box-shadow: inset 0 1px 5px #c0a16b, 0 4px 12px rgba(0,0,0,0.05);
+      word-break: break-word;
+    }
+
+    .options-area {
+      margin: 20px 0 15px;
+      min-height: 180px;
+    }
+
+    .category-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+    }
+
+    .cat-btn {
+      background: #f3e5c0;
+      border: 3px solid #b47c44;
+      padding: 14px 24px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.08s linear;
+      color: #4a2e12;
+      min-width: 130px;
+      text-align: center;
+      box-shadow: 0 5px 0 #8b5a2b;
+    }
+
+    .cat-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #8b5a2b;
+    }
+
+    .mcq-group {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .mcq-option {
+      background: #ebdfc3;
+      border: 2px solid #b98f54;
+      border-radius: 100px;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.07s linear;
+      color: #2e2a1f;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mcq-prefix {
+      background: #c2a16b;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+    }
+
+    .mcq-option:hover {
+      background: #ffe2a4;
+      transform: scale(0.99);
+    }
+
+    .fill-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .fill-input {
+      width: 80%;
+      padding: 16px 24px;
+      font-size: 1.3rem;
+      text-align: center;
+      border: 3px solid #c49a6c;
+      border-radius: 80px;
+      background: #fffbf0;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .fill-input:focus {
+      border-color: #7b3f1a;
+      background: #ffffff;
+    }
+
+    .submit-fill {
+      background: #6f4e2e;
+      border: none;
+      color: white;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      border-radius: 48px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+
+    .feedback {
+      background: #e7cfaa;
+      margin: 16px 0 20px;
+      padding: 14px;
+      border-radius: 40px;
+      text-align: center;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #2c3e2b;
+      border-left: 8px solid #b8863c;
+    }
+
+    .next-btn {
+      background: #3b754a;
+      border: none;
+      width: 100%;
+      padding: 14px;
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #fef3cf;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: 0.1s;
+      margin-top: 8px;
+      letter-spacing: 1px;
+    }
+
+    .next-btn:active {
+      background: #235e32;
+      transform: scale(0.98);
+    }
+
+    .next-btn:disabled {
+      background: #b9aa86;
+      cursor: not-allowed;
+      opacity: 0.6;
+      transform: none;
+    }
+
+    .result-area {
+      text-align: center;
+      padding: 20px;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #ebd5ae;
+      text-align: center;
+      padding: 14px;
+      font-size: 0.7rem;
+      color: #5d3e1e;
+    }
+
+    @media (max-width: 550px) {
+      .question-text {
+        font-size: 1.5rem;
+      }
+      .cat-btn {
+        font-size: 1rem;
+        padding: 10px 18px;
+        min-width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="game-container" id="gameContainer">
+  <div class="game-header">
+    <h1>📖 WORD MASTER</h1>
+    <p>Nouns · Adjectives · Articles · Quantifiers</p>
+  </div>
+  <div class="stats-bar">
+    <div class="score-box">⭐ SCORE: <span id="scoreValue">0</span></div>
+    <div class="q-counter">📋 <span id="currentQNumber">1</span> / <span id="totalQ">30</span></div>
+    <button class="sound-btn" id="enableSoundBtn">🔊 ENABLE SOUND</button>
+  </div>
+
+  <div class="question-panel">
+    <div class="question-type-badge" id="typeBadge">CATEGORIZE</div>
+    <div class="question-text" id="questionText">Loading...</div>
+    <div class="options-area" id="optionsArea"></div>
+    <div class="feedback" id="feedbackMsg">✨ Choose an answer to begin!</div>
+    <button class="next-btn" id="nextBtn" disabled>➡ NEXT QUESTION</button>
+  </div>
+  <footer>🎧 Sound requires one click on "Enable Sound" — then correct/incorrect tones</footer>
+</div>
+
+<script>
+  // ----------------------------- 30 QUESTIONS (ENGLISH) ---------------------------------
+  // Types: 'categorize' , 'mcq' , 'fill'
+  const questions = [
+    // 1-10: CATEGORIZE (a / an / zero article)
+    { type: "categorize", text: "apple", correct: "an", options: ["a", "an", "zero article"], exp: "'apple' begins with a vowel sound → an apple." },
+    { type: "categorize", text: "hour", correct: "an", options: ["a", "an", "zero article"], exp: "'hour' is silent 'h' → vowel sound → an hour." },
+    { type: "categorize", text: "information", correct: "zero article", options: ["a", "an", "zero article"], exp: "Uncountable noun → usually no article (zero article)." },
+    { type: "categorize", text: "university", correct: "a", options: ["a", "an", "zero article"], exp: "'university' starts with consonant sound /juː/ → a university." },
+    { type: "categorize", text: "honest person", correct: "an", options: ["a", "an", "zero article"], exp: "'honest' silent 'h' → vowel sound → an honest person." },
+    { type: "categorize", text: "water", correct: "zero article", options: ["a", "an", "zero article"], exp: "Uncountable noun, general → zero article." },
+    { type: "categorize", text: "European country", correct: "a", options: ["a", "an", "zero article"], exp: "'European' starts with /j/ consonant sound → a European." },
+    { type: "categorize", text: "MBA degree", correct: "an", options: ["a", "an", "zero article"], exp: "MBA begins with vowel sound /ɛm/ → an MBA." },
+    { type: "categorize", text: "happiness", correct: "zero article", options: ["a", "an", "zero article"], exp: "Abstract uncountable → zero article." },
+    { type: "categorize", text: "useful tool", correct: "a", options: ["a", "an", "zero article"], exp: "'useful' starts with consonant sound /juː/ → a useful tool." },
+    // 11-20: MULTIPLE CHOICE (articles, quantifiers)
+    { type: "mcq", text: "I need _______ advice.", options: ["a", "an", "some", "many"], correct: "some", exp: "'advice' is uncountable → some advice." },
+    { type: "mcq", text: "She has _______ umbrella.", options: ["a", "an", "the", "some"], correct: "an", exp: "'umbrella' starts with vowel sound → an umbrella." },
+    { type: "mcq", text: "There are _______ books on the shelf.", options: ["much", "many", "a lot of", "any"], correct: "many", exp: "Countable plural → many books." },
+    { type: "mcq", text: "He bought _______ furniture for his flat.", options: ["a", "an", "some", "many"], correct: "some", exp: "Uncountable → some furniture." },
+    { type: "mcq", text: "This is _______ useful website.", options: ["a", "an", "some", "the"], correct: "a", exp: "Consonant sound /j/ → a useful website." },
+    { type: "mcq", text: "How _______ sugar do you need?", options: ["much", "many", "few", "a lot"], correct: "much", exp: "Sugar uncountable → how much." },
+    { type: "mcq", text: "I'd like _______ cup of coffee, please.", options: ["a", "an", "some", "any"], correct: "a", exp: "Singular countable → a cup." },
+    { type: "mcq", text: "She doesn't have _______ close friends.", options: ["much", "many", "a little", "a lot"], correct: "many", exp: "Friends countable plural → many." },
+    { type: "mcq", text: "He is _______ honest boy.", options: ["a", "an", "the", "some"], correct: "an", exp: "'honest' silent h → an honest boy." },
+    { type: "mcq", text: "We have _______ time left before the exam.", options: ["a few", "few", "little", "many"], correct: "little", exp: "Time uncountable → little time (negative sense)." },
+    // 21-30: FILL IN THE BLANK (articles / quantifiers)
+    { type: "fill", text: "She wants to become _______ engineer.", correct: "an", exp: "engineer starts with vowel → an engineer." },
+    { type: "fill", text: "There isn't _______ milk left in the fridge.", correct: "any", exp: "Negative sentence with uncountable → any milk." },
+    { type: "fill", text: "I saw _______ interesting movie yesterday.", correct: "an", exp: "'interesting' starts with vowel sound /ɪ/ → an interesting movie." },
+    { type: "fill", text: "They have _______ oranges in the basket.", correct: "some", exp: "Affirmative plural countables → some oranges." },
+    { type: "fill", text: "He doesn't have _______ money.", correct: ["any", "much"], exp: "Money uncountable in negative → any (or much) money. Both acceptable." },
+    { type: "fill", text: "This is _______ one-way street.", correct: "a", exp: "'one' starts with consonant sound /w/ → a one-way street." },
+    { type: "fill", text: "She gave me _______ useful advice.", correct: "some", exp: "Uncountable advice → some advice." },
+    { type: "fill", text: "It's _______ honor to meet you.", correct: "an", exp: "honor silent h → an honor." },
+    { type: "fill", text: "We need _______ chairs for the meeting.", correct: "some", exp: "Plural countable, affirmative → some chairs." },
+    { type: "fill", text: "How _______ people came to the party?", correct: "many", exp: "people countable plural → how many." }
+  ];
+
+  let currentIndex = 0;
+  let score = 0;
+  let answered = false;
+  let selectedAnswer = null;
+  let audioCtx = null;
+  let soundEnabled = false;
+
+  const scoreSpan = document.getElementById('scoreValue');
+  const currentQSpan = document.getElementById('currentQNumber');
+  const totalQSpan = document.getElementById('totalQ');
+  const typeBadge = document.getElementById('typeBadge');
+  const questionText = document.getElementById('questionText');
+  const optionsArea = document.getElementById('optionsArea');
+  const feedbackDiv = document.getElementById('feedbackMsg');
+  const nextBtn = document.getElementById('nextBtn');
+  const enableSoundBtn = document.getElementById('enableSoundBtn');
+
+  totalQSpan.innerText = questions.length;
+
+  function initAudio() {
+    if (audioCtx) return;
+    try {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    } catch(e) { console.warn("Web Audio not supported"); }
+  }
+
+  function playCorrect() {
+    if (!soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = 880;
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.4);
+    osc.start();
+    osc.stop(now + 0.35);
+  }
+
+  function playWrong() {
+    if (!soundEnabled || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.frequency.value = 440;
+    gain.gain.setValueAtTime(0.2, now);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.45);
+    osc.start();
+    osc.stop(now + 0.4);
+  }
+
+  enableSoundBtn.addEventListener('click', () => {
+    if (!audioCtx) initAudio();
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().then(() => {
+        soundEnabled = true;
+        enableSoundBtn.innerText = "🔊 SOUND ON";
+        enableSoundBtn.style.background = "#2c6e3f";
+        playCorrect();
+      }).catch(e=>console.log);
+    } else if (audioCtx) {
+      soundEnabled = true;
+      enableSoundBtn.innerText = "🔊 SOUND ON";
+      enableSoundBtn.style.background = "#2c6e3f";
+      playCorrect();
+    } else {
+      initAudio();
+      if(audioCtx) audioCtx.resume().then(()=>{soundEnabled=true; enableSoundBtn.innerText="🔊 SOUND ON"; playCorrect();});
+    }
+  });
+
+  function loadQuestion() {
+    answered = false;
+    selectedAnswer = null;
+    nextBtn.disabled = true;
+    const q = questions[currentIndex];
+    if (q.type === 'categorize') typeBadge.innerText = '📂 CATEGORIZE (a / an / zero article)';
+    else if (q.type === 'mcq') typeBadge.innerText = '🔘 MULTIPLE CHOICE';
+    else typeBadge.innerText = '✏️ FILL IN THE BLANK';
+
+    questionText.innerText = q.text;
+    feedbackDiv.innerHTML = '🤔 Choose your answer...';
+    if (q.type === 'categorize') renderCategorize(q.options);
+    else if (q.type === 'mcq') renderMCQ(q.options);
+    else if (q.type === 'fill') renderFill();
+  }
+
+  function renderCategorize(opts) {
+    optionsArea.innerHTML = '';
+    const container = document.createElement('div');
+    container.className = 'category-group';
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'cat-btn';
+      let displayText = opt === 'zero article' ? 'Ø (zero article)' : opt.toUpperCase();
+      btn.innerText = displayText;
+      btn.addEventListener('click', () => handleCategorizeAnswer(opt));
+      container.appendChild(btn);
+    });
+    optionsArea.appendChild(container);
+  }
+
+  function renderMCQ(opts) {
+    optionsArea.innerHTML = '';
+    const container = document.createElement('div');
+    container.className = 'mcq-group';
+    const prefixes = ['A', 'B', 'C', 'D'];
+    opts.forEach((opt, idx) => {
+      const btnDiv = document.createElement('div');
+      btnDiv.className = 'mcq-option';
+      btnDiv.innerHTML = `<span class="mcq-prefix">${prefixes[idx]}</span><span>${opt}</span>`;
+      btnDiv.addEventListener('click', () => handleMCQAnswer(opt));
+      container.appendChild(btnDiv);
+    });
+    optionsArea.appendChild(container);
+  }
+
+  function renderFill() {
+    optionsArea.innerHTML = '';
+    const container = document.createElement('div');
+    container.className = 'fill-area';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.placeholder = 'Type your answer (a / an / some / many / much ...)';
+    input.className = 'fill-input';
+    const submitBtn = document.createElement('button');
+    submitBtn.innerText = '✓ CHECK ANSWER';
+    submitBtn.className = 'submit-fill';
+    submitBtn.addEventListener('click', () => {
+      const val = input.value.trim().toLowerCase();
+      handleFillAnswer(val);
+    });
+    container.appendChild(input);
+    container.appendChild(submitBtn);
+    optionsArea.appendChild(container);
+    setTimeout(() => input.focus(), 50);
+  }
+
+  function handleCategorizeAnswer(selected) {
+    if (answered) {
+      feedbackDiv.innerHTML = '⚠️ You already answered this question! Click NEXT.';
+      return;
+    }
+    const q = questions[currentIndex];
+    const correctAns = q.correct;
+    let isCorrect = (selected === correctAns);
+    if (isCorrect) {
+      score++;
+      updateScoreUI();
+      feedbackDiv.innerHTML = `✅ CORRECT! ${q.exp || ''} Well done.`;
+      if(soundEnabled) playCorrect();
+    } else {
+      let expectedShow = (correctAns === 'zero article') ? 'no article (zero article)' : `"${correctAns}"`;
+      feedbackDiv.innerHTML = `❌ INCORRECT. Correct answer: ${expectedShow}. ${q.exp || ''}`;
+      if(soundEnabled) playWrong();
+    }
+    answered = true;
+    nextBtn.disabled = false;
+  }
+
+  function handleMCQAnswer(selected) {
+    if (answered) {
+      feedbackDiv.innerHTML = '⚠️ Already answered! Move to next.';
+      return;
+    }
+    const q = questions[currentIndex];
+    const correctAns = q.correct;
+    let isCorrect = (selected === correctAns);
+    if (isCorrect) {
+      score++;
+      updateScoreUI();
+      feedbackDiv.innerHTML = `✅ CORRECT! ${q.exp || 'Great!'}`;
+      if(soundEnabled) playCorrect();
+    } else {
+      feedbackDiv.innerHTML = `❌ INCORRECT. The right answer is "${correctAns}". ${q.exp || ''}`;
+      if(soundEnabled) playWrong();
+    }
+    answered = true;
+    nextBtn.disabled = false;
+  }
+
+  function handleFillAnswer(userAnswer) {
+    if (answered) {
+      feedbackDiv.innerHTML = '⚠️ Question already answered. Press NEXT.';
+      return;
+    }
+    const q = questions[currentIndex];
+    let correctVal = q.correct;
+    let isCorrect = false;
+    let correctDisplay = '';
+
+    if (Array.isArray(correctVal)) {
+      // multiple correct answers
+      isCorrect = correctVal.includes(userAnswer);
+      correctDisplay = correctVal.join(' / ');
+    } else {
+      isCorrect = (userAnswer === correctVal);
+      correctDisplay = correctVal;
+    }
+
+    if (isCorrect) {
+      score++;
+      updateScoreUI();
+      feedbackDiv.innerHTML = `✅ PERFECT! "${userAnswer}" is right. ${q.exp || ''}`;
+      if(soundEnabled) playCorrect();
+    } else {
+      feedbackDiv.innerHTML = `❌ OOPS! Your answer: "${userAnswer}". Correct: "${correctDisplay}". ${q.exp || ''}`;
+      if(soundEnabled) playWrong();
+    }
+    answered = true;
+    nextBtn.disabled = false;
+  }
+
+  function updateScoreUI() {
+    scoreSpan.innerText = score;
+  }
+
+  function nextQuestion() {
+    if (!answered) {
+      feedbackDiv.innerHTML = '❗ Please answer the current question first!';
+      return;
+    }
+    if (currentIndex + 1 < questions.length) {
+      currentIndex++;
+      currentQSpan.innerText = currentIndex + 1;
+      loadQuestion();
+    } else {
+      finishGame();
+    }
+  }
+
+  function finishGame() {
+    const percent = Math.round((score / questions.length) * 100);
+    let message = `🏆 GAME OVER! 🏆 <br> Final Score: ${score} / ${questions.length} (${percent}%)`;
+    if (percent === 100) message += '<br>🌟 PERFECT MASTER! 🌟';
+    else if (percent >= 80) message += '<br>⭐ Excellent grammar hero! ⭐';
+    else if (percent >= 60) message += '<br>👍 Good job! Keep practicing.';
+    else message += '<br>📚 Review articles & quantifiers. Play again!';
+
+    questionText.innerText = "✨ QUIZ COMPLETE ✨";
+    optionsArea.innerHTML = `<div style="text-align:center; padding:2rem;"><button id="restartGameBtn" style="background:#8b6946; border:none; padding:14px 28px; border-radius:50px; color:white; font-weight:bold; font-size:1.2rem; cursor:pointer;">🔄 PLAY AGAIN</button></div>`;
+    typeBadge.innerText = "🏁 FINISHED";
+    feedbackDiv.innerHTML = message;
+    nextBtn.disabled = true;
+    nextBtn.style.opacity = "0.6";
+    const restartBtn = document.getElementById('restartGameBtn');
+    if (restartBtn) restartBtn.addEventListener('click', () => location.reload());
+  }
+
+  nextBtn.addEventListener('click', nextQuestion);
+
+  // initial load
+  currentIndex = 0;
+  score = 0;
+  updateScoreUI();
+  currentQSpan.innerText = 1;
+  loadQuestion();
+
+  // optional auto-audio resume on first click
+  document.body.addEventListener('click', function initAutoAudio() {
+    if (!audioCtx && !soundEnabled) {
+      initAudio();
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().then(()=>{
+          soundEnabled = true;
+          enableSoundBtn.innerText = "🔊 SOUND ON";
+          enableSoundBtn.style.background = "#2c6e3f";
+        }).catch(()=>{});
+      }
+    }
+  }, { once: true });
+</script>
+</body>
+</html>
